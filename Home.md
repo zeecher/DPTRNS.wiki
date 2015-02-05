@@ -6,36 +6,35 @@
 
 Hi, could anybody tell me how to access request headers during unit testing?
 Here is my code:
-`
-use Illuminate\Http\Response;
 
-class RequestTest extends TestCase {
+`use Illuminate\Http\Response;`
 
-    public $response;
+`class RequestTest extends TestCase {`
 
-    function __construct()
-    {
-        $this->response = new Response();
-    }
+    `public $response;`
+
+    `function __construct()`
+    `{`
+        `$this->response = new Response();`
+    `}`
 
 
-    public function testHeader()
-    {
+    `public function testHeader()`
+    `{`
 
-        $this->call('POST', '/test', ['params' => 'array'], [], ['HTTP_Authorization' => 'header']);
+        `$this->call('POST', '/test', ['params' => 'array'], [], ['HTTP_Authorization' => 'header']);`
 
-        $foo = $this->response->getContent();
+        `$foo = $this->response->getContent();`
 
-        $this->assertEquals('header',$foo);
-    }
+        `$this->assertEquals('header',$foo);`
+    `}`
 
-}
+`}`
 
-//routes.php
-Route::post('/test', function()
-{
-	return \Request::header('Authorization');
+`//routes.php`
+`Route::post('/test', function()`
+`{`
+	`return \Request::header('Authorization');`
 
-});
+`});`
 
-`
