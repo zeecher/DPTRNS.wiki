@@ -4,9 +4,9 @@
 1. Builder
 
 
-
-`<?php
-
+Hi, could anybody tell me how to access request headers during unit testing?
+Here is my code:
+`
 use Illuminate\Http\Response;
 
 class RequestTest extends TestCase {
@@ -29,4 +29,13 @@ class RequestTest extends TestCase {
         $this->assertEquals('header',$foo);
     }
 
-}`
+}
+
+//routes.php
+Route::post('/test', function()
+{
+	return \Request::header('Authorization');
+
+});
+
+`
